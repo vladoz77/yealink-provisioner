@@ -1,0 +1,20 @@
+
+services:
+  yealink-provision:
+    image: nginx:alpine
+    container_name: yealink-provision
+    restart: unless-stopped
+
+    ports:
+      - "8088:80"
+
+    volumes:
+      - ./prov:/usr/share/nginx/html:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+
+    networks:
+      - provisioning
+
+networks:
+  provisioning:
+
